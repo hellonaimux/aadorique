@@ -11,6 +11,11 @@ export const site = {
   facebookUrl: "https://facebook.com/your-page",
   email: "hello@example.com",
   city: "Dhaka, Bangladesh",
+  // The notice bar at the very top of every page. Leave text empty to hide it.
+  announcement: {
+    text: "The first edit is here. Two small-batch pieces, made in Dhaka.",
+    linkLabel: "Shop now",
+  },
 } as const;
 
 export const whatsappGreeting = "Hi Aadorique, I have a question.";

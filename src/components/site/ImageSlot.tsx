@@ -16,6 +16,8 @@ type ImageSlotProps = {
   className?: string | undefined;
   /** Set on the first picture of the page so it loads straight away. */
   priority?: boolean | undefined;
+  /** For tiny slots such as thumbnails: the empty slot shows only its label. */
+  compact?: boolean | undefined;
 };
 
 const ratioText = (aspect: string) => aspect.replace("/", ":");
@@ -33,6 +35,7 @@ export function ImageSlot({
   alt = "",
   className,
   priority = false,
+  compact = false,
 }: ImageSlotProps) {
   const style = {
     "--slot-ar": aspect,
@@ -59,23 +62,28 @@ export function ImageSlot({
     <div
       style={style}
       className={cn(
-        "flex items-center justify-center border border-hairline bg-blush-soft px-3 text-center",
+        "flex items-center justify-center border border-hairline bg-blush-soft text-center",
+        !compact && "px-3",
         shape,
         className,
       )}
     >
-      <span className="text-[10px] font-medium uppercase leading-relaxed tracking-[0.22em] text-muted-foreground">
-        Photo ·{" "}
-        {desktopRatio ? (
-          <>
-            <span className="lg:hidden">{ratioText(aspect)}</span>
-            <span className="hidden lg:inline">{desktopRatio}</span>
-          </>
-        ) : (
-          ratioText(aspect)
-        )}{" "}
-        · {label}
-      </span>
+      {compact ? (
+        <span className="text-[10px] font-medium leading-none text-muted-foreground">{label}</span>
+      ) : (
+        <span className="text-[10px] font-medium uppercase leading-relaxed tracking-[0.22em] text-muted-foreground">
+          Photo ·{" "}
+          {desktopRatio ? (
+            <>
+              <span className="lg:hidden">{ratioText(aspect)}</span>
+              <span className="hidden lg:inline">{desktopRatio}</span>
+            </>
+          ) : (
+            ratioText(aspect)
+          )}{" "}
+          · {label}
+        </span>
+      )}
     </div>
   );
 }

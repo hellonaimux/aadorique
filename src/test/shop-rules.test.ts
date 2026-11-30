@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 
 import { whatsappLink } from "@/config/site";
-import { formatPrice, getProductLayout, products } from "@/data/products";
+import {
+  clampQuantity,
+  formatPrice,
+  getProductLayout,
+  orderMessage,
+  products,
+} from "@/data/products";
 
 describe("prices", () => {
   it("shows BDT with the ৳ sign and a thousands separator", () => {
@@ -11,7 +17,7 @@ describe("prices", () => {
 });
 
 describe("products layout", () => {
-  it("uses the large editorial layout for one or two pieces", () => {
+  it("uses the large two-up layout for one or two pieces", () => {
     expect(getProductLayout(1)).toBe("editorial");
     expect(getProductLayout(2)).toBe("editorial");
   });
@@ -36,5 +42,27 @@ describe("WhatsApp link", () => {
     expect(whatsappLink(undefined, "8801700000000")).toBe(
       "https://wa.me/8801700000000?text=Hi%20Aadorique%2C%20I%20have%20a%20question.",
     );
+  });
+});
+
+describe("ordering a piece on WhatsApp", () => {
+  const piece = products[0]!;
+
+  it("names the piece, size and quantity in the message", () => {
+    expect(orderMessage(piece, "M", 2)).toBe(
+      "Hi Aadorique, I would like to order Hibiscus Red, size M, quantity 2.",
+    );
+  });
+
+  it("asks for help with sizing when no size is picked", () => {
+    expect(orderMessage(piece, null, 1)).toBe(
+      "Hi Aadorique, I would like to order Hibiscus Red, quantity 1. Please help me choose a size.",
+    );
+  });
+
+  it("keeps the quantity between 1 and 10", () => {
+    expect(clampQuantity(0)).toBe(1);
+    expect(clampQuantity(4)).toBe(4);
+    expect(clampQuantity(11)).toBe(10);
   });
 });

@@ -8,7 +8,7 @@ export function ProductsSection() {
   const layout = getProductLayout(products.length);
 
   return (
-    <section id="the-edit" aria-labelledby="edit-title" className="border-t border-hairline">
+    <section id="the-edit" aria-labelledby="edit-title">
       <div className="container-site section-y">
         <Reveal className="text-center">
           <p className="eyebrow">New</p>
@@ -17,23 +17,23 @@ export function ProductsSection() {
           </h2>
         </Reveal>
 
-        {layout === "editorial" ? (
-          <div className="mx-auto mt-14 grid max-w-[1120px] gap-14 md:grid-cols-2 md:gap-x-10 lg:mt-20 lg:gap-x-20">
-            {products.map((product, index) => (
-              <Reveal key={product.id} className={cn(index === 1 && "md:mt-[72px]")}>
-                <ProductCard product={product} />
-              </Reveal>
-            ))}
-          </div>
-        ) : (
-          <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:mt-20 lg:grid-cols-3 lg:gap-x-10">
-            {products.map((product) => (
-              <Reveal key={product.id}>
-                <ProductCard product={product} />
-              </Reveal>
-            ))}
-          </div>
-        )}
+        <div
+          className={cn(
+            "mt-10 grid gap-x-3 gap-y-10 lg:mt-16",
+            layout === "editorial"
+              ? cn(
+                  "mx-auto max-w-[960px] md:gap-x-10",
+                  products.length > 1 ? "grid-cols-2" : "max-w-[460px] grid-cols-1",
+                )
+              : "grid-cols-2 md:grid-cols-3 md:gap-x-8 lg:grid-cols-4",
+          )}
+        >
+          {products.map((product) => (
+            <Reveal key={product.id}>
+              <ProductCard product={product} />
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

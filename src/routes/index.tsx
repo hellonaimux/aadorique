@@ -1,11 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { BrandLine } from "@/components/home/BrandLine";
+import { Banners } from "@/components/home/Banners";
+import { ContactBand } from "@/components/home/ContactBand";
+import { FeaturedProduct } from "@/components/home/FeaturedProduct";
 import { Hero } from "@/components/home/Hero";
-import { MoodBento } from "@/components/home/MoodBento";
+import { Journal } from "@/components/home/Journal";
 import { ProductsSection } from "@/components/home/ProductsSection";
-import { SayHello } from "@/components/home/SayHello";
+import { Promises } from "@/components/home/Promises";
 import { Story } from "@/components/home/Story";
+import { Testimonials } from "@/components/home/Testimonials";
 
 const title = "Aadorique — made to be adored.";
 const description =
@@ -31,11 +34,14 @@ function Index() {
   return (
     <>
       <Hero />
-      <BrandLine />
       <ProductsSection />
-      <MoodBento />
+      <Banners />
       <Story />
-      <SayHello />
+      <FeaturedProduct />
+      <Testimonials />
+      <Journal />
+      <Promises />
+      <ContactBand />
     </>
   );
 }

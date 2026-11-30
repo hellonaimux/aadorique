@@ -36,6 +36,8 @@ use the editor.
 - Products live only in `src/data/products.ts` and pages read from it; one colour is one product. Why: the catalogue must grow without redesign, and product and checkout pages reuse the same data.
 - The homepage products layout comes from `getProductLayout(count)`. Why: one rule decides editorial versus grid.
 - Contact details and social links live only in `src/config/site.ts`; build WhatsApp links with `whatsappLink()`. Why: the owner edits them in one place.
-- The photoshoot bento is driven by `src/data/moodboard.ts`; size keys map to static class names in `MoodBento.tsx`. Why: Tailwind needs literal class names.
+- Homepage photos, banners, testimonials and journal cards are driven by `src/data/home.ts`; the notice bar text lives in `src/config/site.ts`. Why: the owner edits content in data files, not components.
+- Homepage text that sits on a photo switches colour on whether the slot has a `src`. Why: it must stay readable on the empty slot and on a real photo.
+- Order buttons build their WhatsApp text with `orderMessage()` from `src/data/products.ts`. Why: one tested rule for what the shop receives.
 - The logo is the inline SVG in `src/components/site/Logo.tsx`, coloured through its `tone` prop. Why: one wordmark serves every background.
 - Colours, fonts, buttons (`btn`, `btn-solid`, `btn-outline`) and type styles (`eyebrow`, `h-display`, `h-section`, `ui-label`) are tokens and utilities in `src/styles.css`. Why: components stay free of hard-coded colours.

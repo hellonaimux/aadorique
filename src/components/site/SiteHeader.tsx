@@ -50,6 +50,9 @@ export function SiteHeader() {
                   <Link to="/" hash="story" onClick={close} className={menuLink}>
                     Our <em>story</em>
                   </Link>
+                  <Link to="/journal" onClick={close} className={menuLink}>
+                    Journal
+                  </Link>
                   <Link to="/contact" onClick={close} className={menuLink}>
                     Contact
                   </Link>
@@ -72,8 +75,8 @@ export function SiteHeader() {
             <Link to="/" hash="story" className={navLink}>
               Our Story
             </Link>
-            <Link to="/contact" className={navLink}>
-              Contact
+            <Link to="/journal" className={navLink}>
+              Journal
             </Link>
           </nav>
         </div>

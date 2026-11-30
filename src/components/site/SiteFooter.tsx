@@ -1,64 +1,81 @@
 import { Link } from "@tanstack/react-router";
-import { Layers, MessageCircle, Sprout } from "lucide-react";
 
 import { site, whatsappLink } from "@/config/site";
+import { products } from "@/data/products";
 
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./icons";
 import { Logo } from "./Logo";
 
-const trust = [
-  { icon: Sprout, label: "Locally sourced" },
-  { icon: Layers, label: "Small batches" },
-  { icon: MessageCircle, label: "Order help on WhatsApp" },
-];
-
+const heading = "ui-label text-blush";
 const footerLink =
-  "ui-label inline-flex min-h-11 items-center text-cream/80 transition-colors duration-300 hover:text-blush";
+  "inline-flex min-h-10 items-center text-[14px] text-cream/80 transition-colors duration-300 hover:text-blush";
 const social =
   "inline-flex size-11 items-center justify-center border border-blush/25 text-blush transition-colors duration-300 hover:bg-blush hover:text-maroon-950";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-maroon-950 text-cream">
-      <div className="border-b border-blush/15">
-        <ul className="container-site grid gap-4 py-7 sm:grid-cols-3 sm:gap-6">
-          {trust.map(({ icon: Icon, label }) => (
-            <li key={label} className="flex items-center gap-3 sm:justify-center">
-              <Icon size={18} strokeWidth={1.3} className="shrink-0 text-blush" aria-hidden="true" />
-              <span className="ui-label text-cream/85">{label}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="container-site flex flex-col gap-10 py-12 lg:flex-row lg:items-start lg:justify-between lg:py-16">
+    <footer className="bg-maroon text-cream">
+      <div className="container-site grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-12 lg:py-20">
         <div>
           <Logo className="h-8" />
           <p className="mt-4 font-serif text-xl italic text-blush">{site.tagline}</p>
+          <p className="mt-4 max-w-[30ch] text-[14px] text-cream/75">
+            A small women's clothing label from Dhaka. Locally sourced, aesthetically served.
+          </p>
         </div>
 
-        <nav aria-label="Footer" className="flex flex-col lg:flex-row lg:gap-10">
-          <Link to="/shop" className={footerLink}>
-            Shop
-          </Link>
-          <Link to="/" hash="story" className={footerLink}>
-            Our Story
-          </Link>
-          <Link to="/contact" className={footerLink}>
-            Contact
-          </Link>
+        <nav aria-label="Shop">
+          <h2 className={heading}>Shop</h2>
+          <ul className="mt-4">
+            <li>
+              <Link to="/shop" className={footerLink}>
+                The first edit
+              </Link>
+            </li>
+            {products.map((product) => (
+              <li key={product.id}>
+                <Link to="/product/$slug" params={{ slug: product.slug }} className={footerLink}>
+                  {product.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
 
-        <div className="flex gap-3">
-          <a href={site.instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram" className={social}>
-            <InstagramIcon />
-          </a>
-          <a href={site.facebookUrl} target="_blank" rel="noreferrer" aria-label="Facebook" className={social}>
-            <FacebookIcon />
-          </a>
-          <a href={whatsappLink()} target="_blank" rel="noreferrer" aria-label="WhatsApp" className={social}>
-            <WhatsAppIcon />
-          </a>
+        <nav aria-label="About">
+          <h2 className={heading}>About</h2>
+          <ul className="mt-4">
+            <li>
+              <Link to="/" hash="story" className={footerLink}>
+                Our story
+              </Link>
+            </li>
+            <li>
+              <Link to="/journal" className={footerLink}>
+                Journal
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact" className={footerLink}>
+                Contact
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 className={heading}>Follow us</h2>
+          <div className="mt-5 flex gap-3">
+            <a href={site.instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram" className={social}>
+              <InstagramIcon />
+            </a>
+            <a href={site.facebookUrl} target="_blank" rel="noreferrer" aria-label="Facebook" className={social}>
+              <FacebookIcon />
+            </a>
+            <a href={whatsappLink()} target="_blank" rel="noreferrer" aria-label="WhatsApp" className={social}>
+              <WhatsAppIcon />
+            </a>
+          </div>
         </div>
       </div>
 
