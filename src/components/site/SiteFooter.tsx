@@ -51,11 +51,6 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
-              <Link to="/journal" className={footerLink}>
-                Journal
-              </Link>
-            </li>
-            <li>
               <Link to="/contact" className={footerLink}>
                 Contact
               </Link>

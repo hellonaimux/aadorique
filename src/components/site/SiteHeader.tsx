@@ -50,9 +50,6 @@ export function SiteHeader() {
                   <Link to="/" hash="story" onClick={close} className={menuLink}>
                     Our <em>story</em>
                   </Link>
-                  <Link to="/journal" onClick={close} className={menuLink}>
-                    Journal
-                  </Link>
                   <Link to="/contact" onClick={close} className={menuLink}>
                     Contact
                   </Link>
@@ -75,8 +72,8 @@ export function SiteHeader() {
             <Link to="/" hash="story" className={navLink}>
               Our Story
             </Link>
-            <Link to="/journal" className={navLink}>
-              Journal
+            <Link to="/contact" className={navLink}>
+              Contact
             </Link>
           </nav>
         </div>
@@ -88,11 +85,6 @@ export function SiteHeader() {
 
         {/* Right */}
         <div className="flex items-center justify-end gap-7">
-          <div className="hidden lg:block">
-            <Link to="/contact" className={navLink}>
-              Contact
-            </Link>
-          </div>
           <Link to="/checkout" aria-label="Cart" className={`${iconButton} -mr-3 lg:mr-0 lg:w-auto lg:gap-2.5`}>
             <span className="ui-label hidden lg:inline">Cart</span>
             <ShoppingBag size={20} strokeWidth={1.4} aria-hidden="true" />

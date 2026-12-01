@@ -29,6 +29,39 @@
  * 2. Register it in @theme inline as --color-<name>: var(--<name>)
  */
 
+/* The owner's heading font, from her uploaded files (pointers in src/assets/fonts). */
+@font-face {
+  font-family: "Beautique Display";
+  src: url("/__l5e/assets-v1/8c4f14d2-80d1-4fe6-b77a-505b2ca0debe/BeautiqueDisplay-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Beautique Display";
+  src: url("/__l5e/assets-v1/393aaea0-a517-4c49-acd6-783a6ac88d26/BeautiqueDisplay-Italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Beautique Display";
+  src: url("/__l5e/assets-v1/5a3f96eb-ab10-4fc7-8011-b9245cd6cc18/BeautiqueDisplay-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Beautique Display";
+  src: url("/__l5e/assets-v1/0e0d77f0-a956-43a6-89ad-89ae5cf45966/BeautiqueDisplay-MediumItalic.otf") format("opentype");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -72,7 +105,7 @@
   --color-sidebar-ring: var(--sidebar-ring);
 
   /* Aadorique brand */
-  --font-serif: "Cormorant Garamond", "Cormorant", Georgia, serif;
+  --font-serif: "Beautique Display", Georgia, "Times New Roman", serif;
   --font-sans: "General Sans", ui-sans-serif, system-ui, sans-serif;
   --color-maroon-950: var(--maroon-950);
   --color-maroon: var(--maroon);

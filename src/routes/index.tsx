@@ -4,7 +4,6 @@ import { Banners } from "@/components/home/Banners";
 import { ContactBand } from "@/components/home/ContactBand";
 import { FeaturedProduct } from "@/components/home/FeaturedProduct";
 import { Hero } from "@/components/home/Hero";
-import { Journal } from "@/components/home/Journal";
 import { ProductsSection } from "@/components/home/ProductsSection";
 import { Promises } from "@/components/home/Promises";
 import { Story } from "@/components/home/Story";
@@ -39,7 +38,6 @@ function Index() {
       <Story />
       <FeaturedProduct />
       <Testimonials />
-      <Journal />
       <Promises />
       <ContactBand />
     </>
