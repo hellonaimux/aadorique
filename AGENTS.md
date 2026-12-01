@@ -41,3 +41,4 @@ use the editor.
 - Order buttons build their WhatsApp text with `orderMessage()` from `src/data/products.ts`. Why: one tested rule for what the shop receives.
 - The logo is the inline SVG in `src/components/site/Logo.tsx`, coloured through its `tone` prop. Why: one wordmark serves every background.
 - Colours, fonts, buttons (`btn`, `btn-solid`, `btn-outline`) and type styles (`eyebrow`, `h-display`, `h-section`, `ui-label`) are tokens and utilities in `src/styles.css`. Why: components stay free of hard-coded colours.
+- The arrival "work in progress" overlay is `src/components/site/LaunchNotice.tsx`, rendered in `__root.tsx` and switched by `site.launchNotice.enabled` in `src/config/site.ts`. Why: one flag turns it off on launch day.
