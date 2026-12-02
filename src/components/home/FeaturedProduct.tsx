@@ -1,3 +1,4 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Minus, Plus } from "lucide-react";
 import { useState } from "react";
@@ -9,11 +10,13 @@ import {
   MAX_QUANTITY,
   clampQuantity,
   formatPrice,
+  hasDiscount,
   orderMessage,
-  products,
+  salePrice,
   type Product,
   type Size,
 } from "@/data/products";
+import { storeProductsQuery } from "@/lib/store-products";
 import { cn } from "@/lib/utils";
 
 const arrow =
@@ -66,7 +69,15 @@ function ProductPanel({ product }: { product: Product }) {
         <h2 id="new-in-title" className="font-serif text-[36px] leading-[1.08] font-medium lg:text-[48px]">
           {product.name}
         </h2>
-        <p className="mt-3 text-[18px] tracking-[0.03em]">{formatPrice(product.price)}</p>
+        <p className="mt-3 text-[18px] tracking-[0.03em]">
+          {formatPrice(salePrice(product))}
+          {hasDiscount(product) ? (
+            <s className="ml-3 text-[15px] text-muted-foreground">
+              <span className="sr-only">Regular price </span>
+              {formatPrice(product.price)}
+            </s>
+          ) : null}
+        </p>
         <p className="mt-2 text-muted-foreground">{product.tagline}</p>
 
         <div className="mt-8 border-t border-hairline pt-7">
@@ -128,6 +139,15 @@ function ProductPanel({ product }: { product: Product }) {
               <WhatsAppIcon />
               Order on WhatsApp
             </a>
+          ) : null}
+          {product.available ? (
+            <Link
+              to="/checkout"
+              search={{ product: product.slug, ...(size ? { size } : {}), qty: quantity }}
+              className="btn btn-outline mt-3 w-full"
+            >
+              Order online
+            </Link>
           ) : (
             <p className="ui-label mt-8 flex min-h-12 items-center text-muted-foreground">Sold out</p>
           )}
@@ -146,6 +166,7 @@ function ProductPanel({ product }: { product: Product }) {
 
 /** One piece at a time, laid out like its own page; arrows and dots move between pieces. */
 export function FeaturedProduct() {
+  const { data: products } = useSuspenseQuery(storeProductsQuery);
   const [index, setIndex] = useState(0);
   const count = products.length;
   const product = products[index] ?? products[0];

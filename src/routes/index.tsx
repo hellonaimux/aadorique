@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react-router";
 
 import { Banners } from "@/components/home/Banners";
 import { ContactBand } from "@/components/home/ContactBand";
@@ -8,6 +8,7 @@ import { ProductsSection } from "@/components/home/ProductsSection";
 import { Promises } from "@/components/home/Promises";
 import { Story } from "@/components/home/Story";
 import { Testimonials } from "@/components/home/Testimonials";
+import { storeProductsQuery } from "@/lib/store-products";
 
 const title = "Aadorique — made to be adored.";
 const description =
@@ -26,8 +27,34 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(storeProductsQuery),
   component: Index,
+  errorComponent: HomeError,
+  notFoundComponent: HomeNotFound,
 });
+
+function HomeError({ error }: ErrorComponentProps) {
+  console.error(error);
+  return (
+    <section className="container-site section-y flex min-h-[60svh] flex-col items-center justify-center text-center">
+      <h1 className="h-section">This page didn't load.</h1>
+      <a href="/" className="btn btn-solid mt-8">
+        Try again
+      </a>
+    </section>
+  );
+}
+
+function HomeNotFound() {
+  return (
+    <section className="container-site section-y flex min-h-[60svh] flex-col items-center justify-center text-center">
+      <h1 className="h-section">Page not found.</h1>
+      <Link to="/" className="btn btn-solid mt-8">
+        Go home
+      </Link>
+    </section>
+  );
+}
 
 function Index() {
   return (

@@ -1,11 +1,16 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
+
 import { Reveal } from "@/components/site/Reveal";
-import { getProductLayout, products } from "@/data/products";
+import { getProductLayout } from "@/data/products";
+import { storeProductsQuery } from "@/lib/store-products";
 import { cn } from "@/lib/utils";
 
 import { ProductCard } from "./ProductCard";
 
 export function ProductsSection() {
+  const { data: products } = useSuspenseQuery(storeProductsQuery);
   const layout = getProductLayout(products.length);
+  if (products.length === 0) return null;
 
   return (
     <section id="the-edit" aria-labelledby="edit-title">
@@ -13,7 +18,7 @@ export function ProductsSection() {
         <Reveal className="text-center">
           <p className="eyebrow">New</p>
           <h2 id="edit-title" className="h-section mt-4">
-            Two pieces. <em>One mood.</em>
+            The first <em>edit.</em>
           </h2>
         </Reveal>
 

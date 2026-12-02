@@ -1,11 +1,12 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 
 import { PlaceholderPage } from "@/components/site/PlaceholderPage";
-import { getProductBySlug } from "@/data/products";
+import { storeProductsQuery } from "@/lib/store-products";
 
 export const Route = createFileRoute("/product/$slug")({
-  loader: ({ params }) => {
-    const product = getProductBySlug(params.slug);
+  loader: async ({ params, context }) => {
+    const products = await context.queryClient.ensureQueryData(storeProductsQuery);
+    const product = products.find((item) => item.slug === params.slug);
     if (!product) throw notFound();
     return { product };
   },

@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 import { ImageSlot } from "@/components/site/ImageSlot";
-import { formatPrice, type Product } from "@/data/products";
+import { formatPrice, hasDiscount, salePrice, type Product } from "@/data/products";
 
 export function ProductCard({ product }: { product: Product }) {
   const [first, second] = product.images;
@@ -30,7 +30,15 @@ export function ProductCard({ product }: { product: Product }) {
       <h3 className="mt-5 font-serif text-[22px] leading-[1.15] font-medium lg:text-[28px]">
         {product.name}
       </h3>
-      <p className="mt-2 text-[15px] tracking-[0.04em]">{formatPrice(product.price)}</p>
+      <p className="mt-2 text-[15px] tracking-[0.04em]">
+        {formatPrice(salePrice(product))}
+        {hasDiscount(product) ? (
+          <s className="ml-2 text-[13px] text-muted-foreground">
+            <span className="sr-only">Regular price </span>
+            {formatPrice(product.price)}
+          </s>
+        ) : null}
+      </p>
       <p className="mt-1 text-[13px] text-muted-foreground">
         {product.available ? product.tagline : "Sold out"}
       </p>
