@@ -126,3 +126,20 @@ export function orderExportRow(order: Order): (string | number)[] {
     order.note,
   ];
 }
+
+/** The day an order was placed, in the viewer's own time zone, as yyyy-mm-dd. */
+export function orderDay(order: Pick<Order, "created_at">): string {
+  const date = new Date(order.created_at);
+  const pad = (value: number) => String(value).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+/** Status, search text and the date range together. */
+export function matchesFilters(order: Order, filters: OrderFilters): boolean {
+  if (filters.status !== "all" && order.status !== filters.status) return false;
+  if (!matchesSearch(order, filters.search)) return false;
+  const day = orderDay(order);
+  if (filters.from && day < filters.from) return false;
+  if (filters.to && day > filters.to) return false;
+  return true;
+}

@@ -1,7 +1,8 @@
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 
 import { site, whatsappLink } from "@/config/site";
-import { products } from "@/data/products";
+import { storeProductsQuery } from "@/lib/store-products";
 
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./icons";
 import { Logo } from "./Logo";
@@ -13,6 +14,8 @@ const social =
   "inline-flex size-11 items-center justify-center border border-blush/25 text-blush transition-colors duration-300 hover:bg-blush hover:text-maroon-950";
 
 export function SiteFooter() {
+  const { data: products = [] } = useQuery(storeProductsQuery);
+
   return (
     <footer className="bg-maroon text-cream">
       <div className="container-site grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-12 lg:py-20">

@@ -46,6 +46,11 @@ export type ProductRow = {
 export const PRODUCT_COLUMNS =
   "id, slug, name, code, tagline, price, discount_price, badge, images, sizes, available, show_on_store, sort_order";
 
+/** Where a stored photo file is served from. */
+export function productImageUrl(fileName: string): string {
+  return `/api/public/product-image/${encodeURIComponent(fileName)}`;
+}
+
 export function toProduct(row: ProductRow): Product {
   return {
     id: row.id,
@@ -56,7 +61,7 @@ export function toProduct(row: ProductRow): Product {
     price: row.price,
     discountPrice: row.discount_price,
     ...(row.badge ? { badge: row.badge } : {}),
-    images: row.images,
+    images: row.images.map(productImageUrl),
     sizes: row.sizes,
     available: row.available,
     showOnStore: row.show_on_store,

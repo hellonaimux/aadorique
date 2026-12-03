@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -17,6 +18,8 @@ import { site } from "../config/site";
 import { SiteFooter } from "../components/site/SiteFooter";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { WhatsAppFab } from "../components/site/WhatsAppFab";
+import { Toaster } from "../components/ui/sonner";
+import { supabase } from "../integrations/supabase/client";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -138,27 +141,46 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+// The admin panel and its sign-in pages have their own frame, without the store's header and footer.
+function isAdminPath(pathname: string): boolean {
+  return pathname.startsWith("/admin") || pathname === "/auth" || pathname === "/reset-password";
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const bare = isAdminPath(pathname);
   // Open on every arrival; closing it lasts until the page is loaded again.
   const [noticeOpen, setNoticeOpen] = useState<boolean>(site.launchNotice.enabled);
   const closeNotice = useCallback(() => setNoticeOpen(false), []);
+  const showNotice = noticeOpen && !bare;
+
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      void router.invalidate();
+      if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
+    });
+    return () => data.subscription.unsubscribe();
+  }, [router, queryClient]);
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <div inert={noticeOpen}>
+      <div inert={showNotice}>
         <div className="flex min-h-screen flex-col">
-          <AnnouncementBar />
-          <SiteHeader />
-          <main className="flex-1">
+          {bare ? null : <AnnouncementBar />}
+          {bare ? null : <SiteHeader />}
+          <main className="flex flex-1 flex-col">
             <Outlet />
           </main>
-          <SiteFooter />
+          {bare ? null : <SiteFooter />}
         </div>
-        <WhatsAppFab />
+        {bare ? null : <WhatsAppFab />}
       </div>
-      {noticeOpen ? <LaunchNotice onClose={closeNotice} /> : null}
+      {showNotice ? <LaunchNotice onClose={closeNotice} /> : null}
+      <Toaster position="top-center" />
     </QueryClientProvider>
   );
 }
