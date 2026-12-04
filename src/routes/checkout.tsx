@@ -1,5 +1,5 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
 
@@ -48,7 +48,7 @@ const details = z.object({
   note: z.string().trim().max(500, "Please keep the note under 500 characters"),
 });
 
-function CheckoutError(_props: Partial<ErrorComponentProps>) {
+function CheckoutError() {
   return (
     <section className="container-site section-y flex min-h-[60svh] flex-col items-center justify-center text-center">
       <h1 className="h-section">This page didn't load.</h1>
