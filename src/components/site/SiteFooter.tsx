@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
+import { Link, getRouteApi } from "@tanstack/react-router";
 
 import { site, whatsappLink } from "@/config/site";
 import { storeProductsQuery } from "@/lib/store-products";
@@ -13,8 +13,12 @@ const footerLink =
 const social =
   "inline-flex size-11 items-center justify-center border border-blush/25 text-blush transition-colors duration-300 hover:bg-blush hover:text-maroon-950";
 
+const rootRoute = getRouteApi("__root__");
+
 export function SiteFooter() {
-  const { data: products = [] } = useQuery(storeProductsQuery);
+  // Start from what the server sent so the first paint matches, then stay fresh.
+  const initialData = rootRoute.useLoaderData();
+  const { data: products } = useQuery({ ...storeProductsQuery, initialData });
 
   return (
     <footer className="bg-maroon text-cream">

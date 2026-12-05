@@ -60,7 +60,7 @@ export function LaunchNotice({ onClose }: { onClose: () => void }) {
           </p>
           <h2
             id="launch-notice-title"
-            className="mt-7 font-serif text-[clamp(34px,10.5vw,50px)] leading-[1.08] font-normal lg:mt-9 lg:text-[clamp(44px,3.4vw,68px)]"
+            className="mt-7 font-serif text-[clamp(28px,8.4vw,50px)] leading-[1.08] font-normal lg:mt-9 lg:text-[clamp(44px,3.4vw,68px)]"
           >
             {first} <br className="lg:hidden" />
             {second}

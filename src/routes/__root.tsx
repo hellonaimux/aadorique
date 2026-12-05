@@ -21,6 +21,7 @@ import { WhatsAppFab } from "../components/site/WhatsAppFab";
 import { Toaster } from "../components/ui/sonner";
 import { supabase } from "../integrations/supabase/client";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { storeProductsQuery } from "../lib/store-products";
 
 function NotFoundComponent() {
   return (
@@ -121,6 +122,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
   }),
+  // The footer lists the store's products on every page; a failed read just leaves the list empty.
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData(storeProductsQuery).catch(() => []),
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
