@@ -36,7 +36,7 @@ use the editor.
 - Products live in the Lovable Cloud `products` table, managed in the admin panel; store pages read them only through `storeProductsQuery` (`src/lib/store-products.ts`), and price, size and order rules stay in `src/data/products.ts` and `src/data/orders.ts`. One colour is one product. Why: the owner edits the catalogue herself, and one tested set of rules serves store and admin.
 - The homepage products layout comes from `getProductLayout(count)`. Why: one rule decides editorial versus grid.
 - Contact details and social links live only in `src/config/site.ts`; build WhatsApp links with `whatsappLink()`. Why: the owner edits them in one place.
-- Homepage photos, banners, testimonials and journal cards are driven by `src/data/home.ts`; the notice bar text lives in `src/config/site.ts`. Why: the owner edits content in data files, not components.
+- Homepage photos, the mood section's photos, captions and tags (`moodPhotos`, `moodTags`), testimonials and journal cards are driven by `src/data/home.ts`; the notice bar text lives in `src/config/site.ts`. Why: the owner edits content in data files, not components.
 - Homepage text that sits on a photo switches colour on whether the slot has a `src`. Why: it must stay readable on the empty slot and on a real photo.
 - Order buttons build their WhatsApp text with `orderMessage()` from `src/data/products.ts`. Why: one tested rule for what the shop receives.
 - The logo is the inline SVG in `src/components/site/Logo.tsx`, coloured through its `tone` prop. Why: one wordmark serves every background.
