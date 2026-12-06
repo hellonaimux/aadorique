@@ -5,8 +5,11 @@ import type { Database } from "@/integrations/supabase/types";
 
 /** Products switched on for the store, read as an anonymous visitor would. */
 export async function fetchStoreProducts(): Promise<Product[]> {
-  const url = process.env["SUPABASE_URL"];
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
+  // The VITE_ copies are baked in at build time, so the store also loads on a host
+  // (such as Vercel) where the server-side variables were never set.
+  const url = process.env["SUPABASE_URL"] || import.meta.env["VITE_SUPABASE_URL"];
+  const key =
+    process.env["SUPABASE_PUBLISHABLE_KEY"] || import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
   if (!url || !key) throw new Error("The store's backend is not configured.");
 
   const supabasePublic = createClient<Database>(url, key, {

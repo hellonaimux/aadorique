@@ -47,3 +47,4 @@ use the editor.
 - `__root.tsx` leaves out the store header, footer, WhatsApp button on `/admin`, `/auth` and `/reset-password`. Why: the admin panel has its own frame.
 - Order filters on `/admin/orders` live in the URL search; the Excel export writes the filtered rows with `orderExportRow()`. Why: the file always matches what is on screen.
 
+- Server code that reads the store's public data takes the backend URL and publishable key from `process.env` first, then the build-time `VITE_` copies. Why: the store must also load on outside hosts (Vercel) where server variables are not set.
